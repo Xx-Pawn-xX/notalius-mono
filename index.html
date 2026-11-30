@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111315">
+    <title>Notalius</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- COMPACT SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand-icon" title="Notalius">N</div>
+
+        <div class="side-divider"></div>
+
+        <button class="side-icon active" id="allNotesBtn" title="All notes">
+            ▤
+        </button>
+
+        <button class="side-icon" id="newNoteBtn" title="New note">
+            ＋
+        </button>
+
+        <button class="side-icon" id="searchBtn" title="Search notes">
+            ⌕
+        </button>
+
+        <div class="sidebar-spacer"></div>
+
+        <button class="side-icon" id="exportBtn" title="Export backup">
+            ↓
+        </button>
+
+        <button class="side-icon" id="importBtn" title="Import backup">
+            ↑
+        </button>
+
+        <input type="file" id="importFile" accept=".json,application/json" hidden>
+
+        <div class="side-divider"></div>
+
+        <div class="sidebar-footer-icon" title="Notalius 3.0">3</div>
+
+    </aside>
+
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <strong>Notalius</strong>
+                <span>/</span>
+                <span>Workspace</span>
+            </div>
+
+            <div class="top-actions">
+                <span class="storage-label">
+                    <span class="status-dot"></span>
+                    Saved locally
+                </span>
+
+                <button class="top-button" id="topExportBtn">
+                    ↓ Export
+                </button>
+            </div>
+
+        </header>
+
+
+        <section class="workspace">
+
+            <div class="page-heading">
+
+                <div>
+                    <h1>All notes</h1>
+                    <p>Your personal knowledge space.</p>
+                </div>
+
+                <button class="create-button" id="createButton">
+                    ＋ New note
+                </button>
+
+            </div>
+
+
+            <div class="search-wrapper" id="searchWrapper">
+                <span>⌕</span>
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search notes..."
+                >
+                <kbd>⌘ K</kbd>
+            </div>
+
+
+            <div class="notes-info">
+                <span id="totalLabel">0 notes</span>
+                <span>Recently edited</span>
+            </div>
+
+
+            <div class="notes-grid" id="notesGrid"></div>
+
+
+            <div class="empty-state" id="emptyState">
+
+                <div class="empty-symbol">▤</div>
+
+                <h2 id="emptyTitle">A blank page.</h2>
+
+                <p id="emptyDescription">
+                    Your ideas need somewhere to go. Create your first note.
+                </p>
+
+                <button class="create-button" id="emptyCreateBtn">
+                    ＋ Create a note
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- NOTE WINDOW -->
+<div class="modal-overlay" id="noteModal">
+
+    <section class="note-window">
+
+        <header class="note-window-header">
+
+            <div class="window-brand">
+                <span class="window-dot"></span>
+                <span id="windowNoteName">Untitled note</span>
+            </div>
+
+            <div class="window-actions">
+
+                <span class="view-status" id="viewStatus">VIEW MODE</span>
+
+                <button class="mode-button" id="modeButton">
+                    Edit note
+                </button>
+
+                <button class="close-button" id="closeModal">
+                    ×
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- VIEW MODE -->
+        <div class="view-panel" id="viewPanel">
+
+            <div class="view-color-bar" id="viewColorBar"></div>
+
+            <div class="view-meta">
+                <span id="viewDate"></span>
+                <span>·</span>
+                <span id="viewWords"></span>
+            </div>
+
+            <h1 class="view-title" id="viewTitle"></h1>
+
+            <div class="view-content" id="viewContent"></div>
+
+        </div>
+
+
+        <!-- EDITOR MODE -->
+        <div class="editor-panel" id="editorPanel">
+
+            <div class="editor-meta">
+                <span id="saveStatus">Saved locally</span>
+                <span>·</span>
+                <span id="editorDate"></span>
+            </div>
+
+            <input
+                type="text"
+                id="noteTitle"
+                class="title-input"
+                placeholder="Untitled note"
+                maxlength="120"
+            >
+
+            <!-- SYMBOL TOOLBAR -->
+            <div class="symbol-section">
+
+                <div class="symbol-heading">
+                    <span>SPECIAL CHARACTERS</span>
+                    <input
+                        type="search"
+                        id="symbolSearch"
+                        placeholder="Find symbol..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div class="symbol-categories" id="symbolCategories"></div>
+
+                <div class="symbol-list" id="symbolList"></div>
+
+            </div>
+
+
+            <textarea
+                id="noteContent"
+                class="content-input"
+                placeholder="Start writing your thoughts..."
+            ></textarea>
+
+            <div class="editor-bottom">
+                <span id="wordCount">0 words</span>
+                <span id="charCount">0 characters</span>
+            </div>
+
+        </div>
+
+
+        <!-- SHARED FOOTER -->
+        <footer class="note-window-footer">
+
+            <div class="color-section">
+
+                <span class="color-label">NOTE COLOR</span>
+
+                <div class="color-picker" id="colorPicker"></div>
+
+            </div>
+
+            <button class="delete-button" id="deleteBtn">
+                Delete
+            </button>
+
+            <button class="done-button" id="doneBtn">
+                Done
+            </button>
+
+        </footer>
+
+    </section>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
